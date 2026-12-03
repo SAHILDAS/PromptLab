@@ -4,7 +4,9 @@ PromptLab is a local workspace for developing prompts, comparing model configura
 
 The default **Mock Echo** provider supports the complete workflow without API keys or a GPU. It labels generated text and token usage as simulated. Configure Ollama or OpenAI when you want to run a real model.
 
-## Screenshots
+## Demo and screenshots
+
+[Watch the 29-second demo (MP4)](docs/showcase/media/demo.mp4) · [Explore the project showcase](docs/showcase/README.md)
 
 **Prompt Playground** with streamed mock output, saved settings, and run metrics.
 
