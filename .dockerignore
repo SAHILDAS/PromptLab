@@ -1,0 +1,13 @@
+**
+!backend/
+!backend/app/
+!backend/app/**
+!backend/alembic/
+!backend/alembic/**
+!backend/alembic.ini
+!backend/requirements.txt
+!backend/constraints.txt
+!datasets/
+!datasets/*.json
+**/__pycache__/
+**/*.py[cod]

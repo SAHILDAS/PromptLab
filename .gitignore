@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.ruff_cache/
+promptlab.db
+promptlab.db-*
+frontend/node_modules/
+frontend/dist/
+frontend/.npm-cache/

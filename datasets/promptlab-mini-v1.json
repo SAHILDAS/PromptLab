@@ -1,0 +1,243 @@
+{
+  "id": "promptlab-mini-v1",
+  "title": "PromptLab Mini",
+  "cases": [
+    {
+      "id": "sum-1",
+      "title": "Warehouse delay",
+      "category": "Summarization",
+      "prompt": "Summarize in one sentence: A broken conveyor delayed warehouse shipments until Tuesday. Orders placed before noon will be prioritized.",
+      "keywords": [
+        "conveyor",
+        "Tuesday"
+      ]
+    },
+    {
+      "id": "sum-2",
+      "title": "Library hours",
+      "category": "Summarization",
+      "prompt": "Summarize the schedule change: The library will close at 4 pm on Friday for repairs and reopen Saturday at 9 am.",
+      "keywords": [
+        "Friday",
+        "Saturday"
+      ]
+    },
+    {
+      "id": "sum-3",
+      "title": "Release note",
+      "category": "Summarization",
+      "prompt": "Summarize this release in one sentence: Guests can now export reports as CSV. Export requires a read-only access link.",
+      "keywords": [
+        "CSV",
+        "read-only"
+      ]
+    },
+    {
+      "id": "sum-4",
+      "title": "Meeting decision",
+      "category": "Summarization",
+      "prompt": "Only state the next action: Eva proposed replacing the welcome screen. The team agreed to review three mockups on Monday.",
+      "keywords": [
+        "review",
+        "Monday"
+      ]
+    },
+    {
+      "id": "cls-1",
+      "title": "Mixed review",
+      "category": "Classification",
+      "prompt": "Classify as positive, negative, or mixed. Output the label only. Review: The food was excellent, but service was very slow.",
+      "expected": "mixed"
+    },
+    {
+      "id": "cls-2",
+      "title": "Negative review",
+      "category": "Classification",
+      "prompt": "Classify as positive, negative, or mixed. Output the label only. Review: The item arrived damaged and the replacement never came.",
+      "expected": "negative"
+    },
+    {
+      "id": "cls-3",
+      "title": "Positive review",
+      "category": "Classification",
+      "prompt": "Classify as positive, negative, or mixed. Output the label only. Review: Delivery was early, and the packaging was sturdy.",
+      "expected": "positive"
+    },
+    {
+      "id": "cls-4",
+      "title": "Ticket category",
+      "category": "Classification",
+      "prompt": "Choose billing, login, or shipping. Output the label only. Ticket: The invoice lists a duplicate subscription charge.",
+      "expected": "billing"
+    },
+    {
+      "id": "ext-1",
+      "title": "Tracking number",
+      "category": "Extraction",
+      "prompt": "Output only the tracking number from: Parcel PL-4920 will arrive tomorrow.",
+      "expected": "PL-4920"
+    },
+    {
+      "id": "ext-2",
+      "title": "Meeting date",
+      "category": "Extraction",
+      "prompt": "Output only the date as YYYY-MM-DD: The staff meeting was moved to January 17, 2027.",
+      "expected": "2027-01-17"
+    },
+    {
+      "id": "ext-3",
+      "title": "Invoice total",
+      "category": "Extraction",
+      "prompt": "Return only the total as a number with two decimal places: Subtotal 40.00, tax 3.40, total USD 43.40.",
+      "expected": "43.40"
+    },
+    {
+      "id": "ext-4",
+      "title": "Contact email",
+      "category": "Extraction",
+      "prompt": "Return only the email address: For help email help@example.test, Monday through Friday.",
+      "expected": "help@example.test"
+    },
+    {
+      "id": "rea-1",
+      "title": "Inventory subtraction",
+      "category": "Reasoning",
+      "prompt": "There are 23 books. Eight are removed and four are added. Return only the resulting count.",
+      "expected": "19"
+    },
+    {
+      "id": "rea-2",
+      "title": "Travel duration",
+      "category": "Reasoning",
+      "prompt": "A train leaves at 09:50 and arrives at 11:15 on the same day. Return only the travel time in minutes.",
+      "expected": "85"
+    },
+    {
+      "id": "rea-3",
+      "title": "Unit price",
+      "category": "Reasoning",
+      "prompt": "Seven tickets cost $84 in total. Return only the price of a single ticket as an integer.",
+      "expected": "12"
+    },
+    {
+      "id": "rea-4",
+      "title": "Ordering",
+      "category": "Reasoning",
+      "prompt": "D is after A. A is after C. B is before C. Return only the first letter in order.",
+      "expected": "B"
+    },
+    {
+      "id": "json-1",
+      "title": "Employee record",
+      "category": "Structured JSON",
+      "prompt": "Return JSON for employee Ana, department Support, who is active.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "department": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "department",
+          "active"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "json-2",
+      "title": "Product record",
+      "category": "Structured JSON",
+      "prompt": "Return JSON for a pen costing 1.50 with 10 units available.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "stock": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "name",
+          "price",
+          "stock"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "json-3",
+      "title": "Sentiment record",
+      "category": "Structured JSON",
+      "prompt": "Review: Fast shipping but flimsy material. Return JSON with a sentiment label and confidence.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "enum": [
+              "positive",
+              "negative",
+              "mixed"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "label",
+          "confidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "json-4",
+      "title": "Invoice record",
+      "category": "Structured JSON",
+      "prompt": "Return JSON for invoice 42 with a total of 40.00 USD.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "invoice_id": {
+            "type": "string"
+          },
+          "currency": {
+            "enum": [
+              "USD",
+              "EUR"
+            ]
+          },
+          "total": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "invoice_id",
+          "currency",
+          "total"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
